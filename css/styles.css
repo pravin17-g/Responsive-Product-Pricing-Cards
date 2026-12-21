@@ -1,0 +1,787 @@
+/* ==========================================================================
+   Arcledge — Responsive Product Pricing Cards
+   Base Styles & Design System (Phase 3)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color Palette — Navy, Blue & White (WCAG AA >= 4.5:1 verified) */
+  --color-navy-950: #0b1220;
+  --color-navy-900: #0f172a;
+  --color-navy-800: #1e293b;
+  --color-slate-600: #475569;
+  --color-slate-500: #526277;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-slate-50: #f8fafc;
+
+  --color-blue-800: #1e40af;
+  --color-blue-700: #1d4ed8;
+  --color-blue-600: #2563eb;
+  --color-blue-200: #bfdbfe;
+  --color-blue-100: #dbeafe;
+  --color-blue-50: #eff6ff;
+
+  --color-emerald-800: #065f46;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-50: #ecfdf5;
+
+  --color-white: #ffffff;
+
+  /* Semantic Aliases */
+  --bg-page: var(--color-slate-50);
+  --bg-surface: var(--color-white);
+  --text-primary: var(--color-navy-900);
+  --text-secondary: var(--color-slate-600);
+  --text-muted: var(--color-slate-500);
+  --accent-primary: var(--color-blue-700);
+  --accent-primary-hover: var(--color-blue-800);
+  --border-subtle: var(--color-slate-200);
+  --border-strong: var(--color-slate-300);
+  --focus-ring: var(--color-blue-700);
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.09),
+    0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 22px 44px -12px rgba(15, 23, 42, 0.16),
+    0 8px 18px -6px rgba(29, 78, 216, 0.12);
+  --shadow-popular: 0 18px 40px -12px rgba(29, 78, 216, 0.22),
+    0 6px 16px -4px rgba(15, 23, 42, 0.08);
+  --shadow-popular-hover: 0 28px 54px -14px rgba(29, 78, 216, 0.3),
+    0 12px 24px -6px rgba(15, 23, 42, 0.14);
+  --shadow-best-value: 0 14px 34px -10px rgba(15, 23, 42, 0.14),
+    0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --shadow-best-value-hover: 0 24px 48px -12px rgba(15, 23, 42, 0.22),
+    0 10px 20px -6px rgba(15, 23, 42, 0.12);
+
+  /* Layout */
+  --container-max: 72rem;
+  --container-pad: 1.5rem;
+
+  /* Transitions */
+  --transition-card: transform 0.25s ease, box-shadow 0.25s ease;
+  --transition-control: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Base Typography
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(
+      ellipse 75% 45% at 50% -10%,
+      rgba(29, 78, 216, 0.1),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #f1f5fb 0%, var(--color-slate-50) 36%, var(--color-white) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Accessibility Utilities
+   -------------------------------------------------------------------------- */
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1000;
+  padding: 0.65rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout Container
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.site-main {
+  flex: 1 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   5. Header & Navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.header-inner {
+  min-height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.25rem;
+}
+
+.brand-logo {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.55rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-navy-900);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition-control);
+}
+
+.nav-link:hover {
+  color: var(--color-navy-900);
+  background-color: var(--color-slate-100);
+}
+
+/* --------------------------------------------------------------------------
+   6. Hero Section
+   -------------------------------------------------------------------------- */
+.pricing-hero {
+  padding-top: 4.25rem;
+  padding-bottom: 2rem;
+}
+
+.hero-inner {
+  max-width: 46rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-blue-200);
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-800);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--color-navy-900);
+  margin-bottom: 1.15rem;
+}
+
+.hero-subtitle {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 38rem;
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   7. Pricing Section Header & Billing Toggle
+   -------------------------------------------------------------------------- */
+.pricing-section {
+  padding-top: 1.5rem;
+  padding-bottom: 5.25rem;
+}
+
+.pricing-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+}
+
+.billing-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.325rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-white);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+}
+
+.billing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.35rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: var(--transition-control);
+}
+
+.billing-btn:hover:not(.is-active) {
+  color: var(--color-navy-900);
+  background-color: var(--color-slate-100);
+}
+
+.billing-btn.is-active {
+  background: linear-gradient(135deg, var(--color-blue-700) 0%, var(--color-blue-800) 100%);
+  color: var(--color-white);
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+}
+
+.savings-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-blue-100);
+  color: var(--color-blue-800);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.billing-btn.is-active .savings-pill {
+  background-color: var(--color-white);
+  color: var(--color-blue-800);
+}
+
+.billing-status {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. Pricing Cards Grid & Base Card Styles
+   -------------------------------------------------------------------------- */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: stretch;
+  padding-top: 1.25rem;
+}
+
+.pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 2rem 2.15rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-card);
+}
+
+.pricing-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* --------------------------------------------------------------------------
+   9. Plan Emphasis Variants (Pro Popular & Team Best Value)
+   -------------------------------------------------------------------------- */
+.card-pro.is-popular {
+  margin-block: -0.75rem;
+  padding-block: 3.15rem 2.85rem;
+  border: 2px solid var(--accent-primary);
+  background: linear-gradient(180deg, #f3f7ff 0%, var(--color-white) 28%);
+  box-shadow: var(--shadow-popular);
+  z-index: 2;
+}
+
+.card-pro.is-popular:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-popular-hover);
+}
+
+.card-team.is-best-value {
+  border: 1px solid var(--border-strong);
+  background: linear-gradient(180deg, #f4f7fb 0%, var(--color-white) 26%);
+  box-shadow: var(--shadow-best-value);
+}
+
+.card-team.is-best-value:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-best-value-hover);
+}
+
+.plan-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.38rem 1.05rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badge-popular {
+  background: linear-gradient(135deg, var(--color-blue-700) 0%, var(--color-blue-800) 100%);
+  color: var(--color-white);
+  box-shadow: 0 6px 14px rgba(29, 78, 216, 0.3);
+}
+
+.badge-value {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-800) 100%);
+  color: var(--color-white);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.24);
+}
+
+/* --------------------------------------------------------------------------
+   10. Card Typography, Pricing Display & Features List
+   -------------------------------------------------------------------------- */
+.card-header {
+  margin-bottom: 1.5rem;
+}
+
+.plan-name {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-navy-900);
+  margin-bottom: 0.5rem;
+}
+
+.card-pro .plan-name {
+  color: var(--color-blue-800);
+}
+
+.plan-description {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  min-height: 2.9rem;
+}
+
+.card-pricing {
+  padding-bottom: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.currency {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  line-height: 1;
+}
+
+.price {
+  font-size: 2.875rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--color-navy-900);
+}
+
+.billing-period {
+  margin-left: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.plan-savings {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.7rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-emerald-200);
+  background-color: var(--color-emerald-50);
+  color: var(--color-emerald-800);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.billing-note {
+  margin-top: 0.55rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+.card-features {
+  flex: 1 0 auto;
+  margin-bottom: 2rem;
+}
+
+.features-heading {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-navy-900);
+  margin-bottom: 1rem;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--color-navy-800);
+}
+
+.check-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0.18rem;
+  margin-top: 0.08rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-blue-50);
+  color: var(--color-blue-700);
+  border: 1px solid var(--color-blue-200);
+}
+
+.card-pro .check-icon {
+  background-color: var(--color-blue-700);
+  border-color: var(--color-blue-700);
+  color: var(--color-white);
+}
+
+.card-team .check-icon {
+  background-color: var(--color-slate-100);
+  border-color: var(--color-slate-300);
+  color: var(--color-navy-900);
+}
+
+/* --------------------------------------------------------------------------
+   11. CTA Buttons & Demo Feedback Banner
+   -------------------------------------------------------------------------- */
+.card-action {
+  margin-top: auto;
+}
+
+.cta-btn {
+  width: 100%;
+  min-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  transition: var(--transition-control);
+}
+
+.cta-primary {
+  border: 1px solid var(--accent-primary);
+  background: linear-gradient(135deg, var(--color-blue-700) 0%, var(--color-blue-800) 100%);
+  color: var(--color-white);
+  box-shadow: 0 8px 18px rgba(29, 78, 216, 0.25);
+}
+
+.cta-primary:hover {
+  background: linear-gradient(135deg, var(--color-blue-800) 0%, #1e3a8a 100%);
+  box-shadow: 0 10px 22px rgba(29, 78, 216, 0.34);
+}
+
+.cta-secondary {
+  border: 1.5px solid var(--color-navy-900);
+  background-color: var(--color-white);
+  color: var(--color-navy-900);
+}
+
+.cta-secondary:hover {
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.16);
+}
+
+.card-team .cta-secondary {
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.card-team .cta-secondary:hover {
+  background-color: var(--color-navy-800);
+  border-color: var(--color-navy-800);
+}
+
+.feedback-container {
+  margin-top: 2.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.demo-feedback {
+  width: 100%;
+  max-width: 44rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid #93c5fd;
+  border-left: 4px solid var(--accent-primary);
+  background-color: var(--color-blue-50);
+  color: #1e3a8a;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: var(--shadow-xs);
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--color-white);
+  padding-block: 2.25rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.55rem;
+}
+
+.footer-brand {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.footer-note {
+  max-width: 40rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-links {
+  margin-top: 0.25rem;
+}
+
+.footer-link {
+  display: inline-block;
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  transition: var(--transition-control);
+}
+
+.footer-link:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   13. Reduced-Motion Preferences
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .pricing-card,
+  .pricing-card:hover,
+  .card-pro.is-popular:hover,
+  .card-team.is-best-value:hover,
+  .skip-link,
+  .billing-btn,
+  .cta-btn {
+    transition: none !important;
+    transform: none;
+  }
+
+  .skip-link:not(:focus):not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Forced-Colors / Windows High Contrast Support
+   -------------------------------------------------------------------------- */
+@media (forced-colors: active) {
+  .billing-btn.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .card-pro.is-popular {
+    border: 3px solid Highlight;
+  }
+
+  .plan-badge {
+    border: 1px solid CanvasText;
+  }
+}

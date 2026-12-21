@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Arcledge — Responsive Product Pricing Cards
+   Responsive Layouts & Breakpoints (Phase 4)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Anchor scroll offset for sticky header
+   -------------------------------------------------------------------------- */
+#pricing,
+#plans,
+#plan-starter,
+#plan-pro,
+#plan-team {
+  scroll-margin-top: 5.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Compact Desktop / Landscape Tablet (800px – 1024px)
+   Keep 3-column layout comfortable with slightly tighter spacing
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .pricing-grid {
+    gap: 1.25rem;
+  }
+
+  .pricing-card {
+    padding: 2.25rem 1.5rem 1.85rem;
+  }
+
+  .card-pro.is-popular {
+    padding-block: 2.85rem 2.5rem;
+  }
+
+  .price {
+    font-size: 2.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Required Breakpoint — Below 800px (Tablet 768px & Mobile)
+   Stack cards vertically, place Pro first, remove desktop enlargement
+   -------------------------------------------------------------------------- */
+@media (max-width: 799px) {
+  .pricing-hero {
+    padding-top: 3rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.375rem;
+    line-height: 1.16;
+    overflow-wrap: break-word;
+  }
+
+  .hero-subtitle {
+    font-size: 1.0625rem;
+  }
+
+  .pricing-section {
+    padding-top: 1.25rem;
+    padding-bottom: 4rem;
+  }
+
+  .pricing-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    overflow-wrap: break-word;
+  }
+
+  .billing-toggle {
+    max-width: 100%;
+  }
+
+  .pricing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
+  .pricing-card {
+    width: 100%;
+    padding: 2.5rem 2rem 2rem;
+    overflow-wrap: break-word;
+  }
+
+  .card-pro.is-popular {
+    order: -1;
+    margin-block: 0;
+    padding-block: 2.5rem 2rem;
+  }
+
+  .plan-description {
+    min-height: 0;
+  }
+
+  .price {
+    font-size: 2.625rem;
+  }
+
+  .site-footer {
+    padding-block: 2rem;
+  }
+
+  .footer-note {
+    overflow-wrap: break-word;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Devices (<= 560px, including 360px)
+   Adapt header/nav, toggle, typography and spacing cleanly
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  :root {
+    --container-pad: 1rem;
+  }
+
+  #pricing,
+  #plans,
+  #plan-starter,
+  #plan-pro,
+  #plan-team {
+    scroll-margin-top: 6.75rem;
+  }
+
+  .header-inner {
+    min-height: auto;
+    padding-block: 0.7rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 1rem;
+  }
+
+  .brand-name {
+    font-size: 1.15rem;
+  }
+
+  .site-nav {
+    width: 100%;
+  }
+
+  .nav-list {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.875rem;
+  }
+
+  .pricing-hero {
+    padding-top: 2.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .eyebrow {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title {
+    font-size: 1.9rem;
+    line-height: 1.18;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.975rem;
+    line-height: 1.6;
+  }
+
+  .pricing-section {
+    padding-top: 1rem;
+    padding-bottom: 3.25rem;
+  }
+
+  .pricing-header {
+    gap: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  .section-title {
+    font-size: 1.45rem;
+  }
+
+  .billing-toggle {
+    width: 100%;
+    padding: 0.28rem;
+  }
+
+  .billing-btn {
+    flex: 1 1 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.875rem;
+    gap: 0.35rem;
+  }
+
+  .savings-pill {
+    font-size: 0.6875rem;
+    padding: 0.14rem 0.45rem;
+  }
+
+  .billing-status {
+    font-size: 0.8125rem;
+  }
+
+  .pricing-grid {
+    gap: 2.15rem;
+  }
+
+  .pricing-card,
+  .card-pro.is-popular {
+    padding: 2.25rem 1.35rem 1.75rem;
+  }
+
+  .plan-name {
+    font-size: 1.3rem;
+  }
+
+  .currency {
+    font-size: 1.4rem;
+  }
+
+  .price {
+    font-size: 2.35rem;
+  }
+
+  .card-features {
+    margin-bottom: 1.65rem;
+  }
+
+  .demo-feedback {
+    padding: 0.9rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .site-footer {
+    padding-block: 1.75rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Ultra-narrow Viewports (<= 340px safeguard)
+   Allow billing toggle buttons to stack cleanly if needed
+   -------------------------------------------------------------------------- */
+@media (max-width: 340px) {
+  .billing-toggle {
+    flex-direction: column;
+    border-radius: var(--radius-md);
+  }
+
+  .billing-btn {
+    width: 100%;
+  }
+}
